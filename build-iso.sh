@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Builds a CachyOS-based ISO with Cutefish desktop installed via pacman.
-# Uses the cutefish-cachyos repo for packages instead of binary extraction.
+# Builds a Arch-based ISO with Cutefish desktop installed via pacman.
+# Uses the cutefish-arch repo for packages instead of binary extraction.
 set -Eeuo pipefail
 
-CUTefISH_CACHYOS="${1:-../cutefish-cachyos}"
-OUTPUT="${OUTPUT:-cutefish-cachyos.iso}"
+CUTEFISH_ARCH="${1:-../cutefish-arch}"
+OUTPUT="${OUTPUT:-cutefish-arch.iso}"
 WORKDIR="$(mktemp -d)"
 trap 'rm -rf "$WORKDIR"' EXIT
 
@@ -13,12 +13,12 @@ say() { printf '\n==> %s\n' "$*"; }
 say "Preparing archiso workspace"
 cp -a /usr/share/archiso/configs/relcore "$WORKDIR/"
 
-# Add the cutefish-cachyos repo to pacman.conf
+# Add the cutefish-arch repo to pacman.conf
 cat >> "$WORKDIR/airootfs/etc/pacman.conf" <<EOF
 
-[cutefish-cachyos]
+[cutefish-arch]
 SigLevel = Never
-Server = https://a80815213.github.io/cutefish-cachyos
+Server = https://a80815213.github.io/cutefish-arch
 EOF
 
 # Copy packages list
